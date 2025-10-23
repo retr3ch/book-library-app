@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить книгу</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h1>📖 Добавить новую книгу</h1>
+    
+    <form th:action="@{/books/add}" th:object="${book}" method="post">
+        <div class="mb-3">
+            <label for="title" class="form-label">Название книги *</label>
+            <input type="text" class="form-control" id="title" th:field="*{title}">
+            <div th:if="${#fields.hasErrors('title')}" class="text-danger" th:errors="*{title}"></div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="author" class="form-label">Автор *</label>
+            <input type="text" class="form-control" id="author" th:field="*{author}">
+            <div th:if="${#fields.hasErrors('author')}" class="text-danger" th:errors="*{author}"></div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="publicationYear" class="form-label">Год издания *</label>
+            <input type="number" class="form-control" id="publicationYear" th:field="*{publicationYear}">
+            <div th:if="${#fields.hasErrors('publicationYear')}" class="text-danger" th:errors="*{publicationYear}"></div>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a th:href="@{/books}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>
